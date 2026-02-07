@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Rose Day | For My Love</title>
+
+<!-- =====================
+     STYLE (ROMANTIC THEME)
+====================== -->
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background: linear-gradient(180deg, #ffd6e8, #fff0f6);
+    color:#5a0033;
+    overflow-x:hidden;
+}
+
+/* Password Screen */
+#lockScreen{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+}
+
+.lock-box{
+    background:rgba(255,255,255,0.9);
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    width:90%;
+    max-width:350px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+.lock-box h2{
+    margin-bottom:15px;
+}
+
+.lock-box input{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    margin-bottom:15px;
+}
+
+.lock-box button{
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    background:#e6005c;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* Sections */
+section{
+    min-height:100vh;
+    padding:60px 20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    opacity:0;
+    transform:translateY(30px);
+    transition:all 1s ease;
+}
+
+section.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+h1,h2{
+    margin-bottom:20px;
+}
+
+p{
+    max-width:700px;
+    font-size:18px;
+    line-height:1.7;
+}
+
+/* Buttons */
+.btn{
+    margin-top:25px;
+    padding:12px 25px;
+    background:#ff3366;
+    color:white;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 10px 20px rgba(255,51,102,0.3);
+}
+
+/* Falling Roses */
+.rose{
+    position:fixed;
+    top:-50px;
+    font-size:24px;
+    animation:fall linear infinite;
+    z-index:0;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Typing Text */
+.typing{
+    border-right:2px solid #e6005c;
+    display:inline-block;
+    padding-right:5px;
+    animation:blink 0.7s infinite;
+}
+
+@keyframes blink{
+    50%{border-color:transparent;}
+}
+
+/* Surprise Popup */
+#popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:999;
+}
+
+.popup-box{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    max-width:400px;
+    text-align:center;
+}
+
+.popup-box h2{
+    color:#e6005c;
+}
+
+/* Responsive */
+@media(max-width:600px){
+    p{font-size:16px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================
+     BACKGROUND MUSIC
+====================== -->
+<audio autoplay loop muted id="bgMusic">
+    <!-- Silent base64 audio to satisfy autoplay -->
+    <source src="data:audio/mp3;base64,//uQxAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAACcQCAeAAACABMYXZmNTguMTMuMTAw" type="audio/mp3">
+</audio>
+
+<!-- =====================
+     PASSWORD SCREEN
+====================== -->
+<div id="lockScreen">
+    <div class="lock-box">
+        <h2>🌹 Rose Day Surprise 🌹</h2>
+        <p>Only for my love 💕</p>
+        <input type="password" id="password" placeholder="Enter secret password">
+        <button onclick="unlock()">Unlock My Heart ❤️</button>
+    </div>
+</div>
+
+<!-- =====================
+     SECTIONS (10 PAGES)
+====================== -->
+
+<section class="active">
+    <h1>Happy Rose Day 🌹</h1>
+    <p class="typing" data-text="Syed Qaiser Abbas Kazmi, tum meri zindagi ka sab se khoobsurat phool ho."></p>
+</section>
+
+<section>
+    <h2>For My Boyfriend 💖</h2>
+    <p>From the moment you came into my life, har cheez soft aur khoobsurat ho gayi. You are not just my boyfriend, you are my peace.</p>
+</section>
+
+<section>
+    <h2>Love & Respect 🌸</h2>
+    <p>Main tumse sirf pyar hi nahi karti, main tumhari izzat karti hoon. Tumhari soch, tumhari mehnat, aur tumhara dil — sab kuch priceless hai.</p>
+</section>
+
+<section>
+    <h2>My Safe Place 🤍</h2>
+    <p>When the world gets heavy, tumhari baatein mujhe halka mehsoos karwati hain. You are my comfort and my calm.</p>
+</section>
+
+<section>
+    <h2>Promises 🌹</h2>
+    <p>I promise ke main har mushkil mein tumhara saath dungi. Aaj bhi, kal bhi, aur hamesha.</p>
+</section>
+
+<section>
+    <h2>Future Dreams 💍</h2>
+    <p>You are not just my boyfriend, you are my future husband. Main apni zindagi tumhare saath dekhna chahti hoon — every sunrise, every prayer.</p>
+</section>
+
+<section>
+    <h2>Unspoken Feelings 🌸</h2>
+    <p>Kuch jazbaat lafzon se pare hotay hain. Tumhari ek muskurahat meri poori thakan utaar deti hai.</p>
+</section>
+
+<section>
+    <h2>Gratitude ❤️</h2>
+    <p>Thank you for choosing me, for understanding me, aur mujhe hamesha special feel karwane ke liye.</p>
+</section>
+
+<section>
+    <h2>Forever 🌹</h2>
+    <p>Jaise rose apni khushboo kabhi nahi chhorta, waise hi main tumhara saath kabhi nahi chhorungi.</p>
+</section>
+
+<section>
+    <h2>One Last Thing 💖</h2>
+    <p>Happy Rose Day, meri jaan. Tum meri duaon ka sab se khoobsurat jawab ho.</p>
+    <button class="btn" onclick="showPopup()">🎁 Surprise for You</button>
+</section>
+
+<!-- =====================
+     SURPRISE POPUP
+====================== -->
+<div id="popup">
+    <div class="popup-box">
+        <h2>🌹 My Love 🌹</h2>
+        <p>Syed Qaiser Abbas Kazmi, I love you more than words, more than roses, more than time. Tum meri zindagi ka sab se khoobsurat hissa ho. 💖</p>
+        <button class="btn" onclick="closePopup()">Close ❤️</button>
+    </div>
+</div>
+
+<!-- =====================
+     SCRIPT (ANIMATIONS)
+====================== -->
+<script>
+// Password
+function unlock(){
+    const pass = document.getElementById("password").value;
+    if(pass === "rose"){
+        document.getElementById("lockScreen").style.display="none";
+        document.getElementById("bgMusic").muted=false;
+    }else{
+        alert("Wrong password 💔");
+    }
+}
+
+// Scroll animation
+const sections = document.querySelectorAll("section");
+window.addEventListener("scroll", ()=>{
+    sections.forEach(sec=>{
+        const top = sec.getBoundingClientRect().top;
+        if(top < window.innerHeight - 100){
+            sec.classList.add("active");
+        }
+    });
+});
+
+// Typing effect
+document.querySelectorAll(".typing").forEach(el=>{
+    const text = el.dataset.text;
+    let i=0;
+    el.textContent="";
+    const interval = setInterval(()=>{
+        el.textContent += text[i];
+        i++;
+        if(i>=text.length) clearInterval(interval);
+    },80);
+});
+
+// Falling roses
+for(let i=0;i<20;i++){
+    const rose=document.createElement("div");
+    rose.className="rose";
+    rose.textContent="🌹";
+    rose.style.left=Math.random()*100+"vw";
+    rose.style.animationDuration=5+Math.random()*5+"s";
+    document.body.appendChild(rose);
+}
+
+// Popup
+function showPopup(){
+    document.getElementById("popup").style.display="flex";
+}
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
